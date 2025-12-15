@@ -1,0 +1,749 @@
+<!doctype html>
+<html lang="es" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenido al Proyecto PEC</title>
+  <script src="/_sdk/element_sdk.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    .landscape-bg {
+      background: linear-gradient(to bottom, #87CEEB 0%, #87CEEB 50%, #98D8C8 50%, #6BCB77 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .sun {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      position: absolute;
+      top: 60px;
+      right: 100px;
+      box-shadow: 0 0 40px rgba(255, 215, 0, 0.6);
+    }
+    
+    .cloud {
+      position: absolute;
+      border-radius: 50px;
+    }
+    
+    .mountain {
+      position: absolute;
+      bottom: 30%;
+      width: 0;
+      height: 0;
+      border-style: solid;
+    }
+    
+    .tree {
+      position: absolute;
+      bottom: 25%;
+    }
+    
+    .menu-container {
+      transform: translateY(-100%);
+      transition: transform 0.4s ease-in-out;
+    }
+    
+    .menu-container.active {
+      transform: translateY(0);
+    }
+    
+    .menu-item {
+      transition: all 0.3s ease;
+      border: none;
+      cursor: pointer;
+    }
+    
+    .menu-item:hover {
+      transform: translateX(10px);
+    }
+    
+    .enter-button {
+      transition: all 0.3s ease;
+    }
+    
+    .enter-button:hover {
+      transform: scale(1.05);
+    }
+    
+    .welcome-content {
+      opacity: 1;
+      transition: opacity 0.5s ease-out;
+    }
+    
+    .welcome-content.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+    
+    .team-card {
+      transition: all 0.3s ease;
+    }
+    
+    .team-card:hover {
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app" class="h-full w-full overflow-auto"><!-- Welcome Screen -->
+   <div id="welcomeScreen" class="landscape-bg h-full w-full flex flex-col items-center justify-center relative"><!-- Sky decorations -->
+    <div class="sun" id="sun"></div><!-- Clouds -->
+    <div class="cloud" style="top: 80px; left: 15%; width: 80px; height: 35px;" id="cloud1"></div>
+    <div class="cloud" style="top: 120px; left: 60%; width: 100px; height: 40px;" id="cloud2"></div>
+    <div class="cloud" style="top: 100px; right: 20%; width: 70px; height: 30px;" id="cloud3"></div><!-- Mountains -->
+    <div class="mountain" style="left: 10%; border-width: 0 120px 200px 120px; border-color: transparent transparent #5a9e6f transparent;"></div>
+    <div class="mountain" style="left: 30%; border-width: 0 100px 180px 100px; border-color: transparent transparent #4a8e5f transparent;"></div>
+    <div class="mountain" style="right: 20%; border-width: 0 140px 220px 140px; border-color: transparent transparent #6aae7f transparent;"></div><!-- Trees (SVG) -->
+    <svg class="tree" style="left: 20%;" width="40" height="60" viewbox="0 0 40 60"><rect x="17" y="35" width="6" height="25" id="trunk1" /> <polygon points="20,5 5,35 35,35" id="leaves1" />
+    </svg>
+    <svg class="tree" style="right: 25%;" width="35" height="55" viewbox="0 0 35 55"><rect x="14" y="32" width="5" height="23" id="trunk2" /> <polygon points="17,3 3,32 31,32" id="leaves2" />
+    </svg>
+    <svg class="tree" style="left: 65%;" width="45" height="65" viewbox="0 0 45 65"><rect x="19" y="38" width="7" height="27" id="trunk3" /> <polygon points="22,8 7,38 37,38" id="leaves3" />
+    </svg><!-- Welcome Content -->
+    <div id="welcomeContent" class="welcome-content text-center z-10">
+     <h1 id="welcomeTitle" class="text-6xl font-bold mb-8" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.2);">Bienvenido al proyecto PEC</h1><button id="enterButton" class="enter-button text-xl font-semibold px-12 py-4 rounded-full shadow-lg"> Entrar </button>
+    </div>
+   </div><!-- Menu Screen -->
+   <div id="menuScreen" class="menu-container fixed top-0 left-0 w-full h-full flex items-center justify-center">
+    <div class="w-full max-w-2xl px-8">
+     <h2 id="menuTitle" class="text-5xl font-bold text-center mb-12">Menú Principal</h2>
+     <nav class="space-y-6"><button id="menuBtn1" class="menu-item block w-full text-left text-2xl font-semibold px-8 py-6 rounded-lg shadow-md"> <span id="menuItem1">Inicio</span> </button> <button id="menuBtn2" class="menu-item block w-full text-left text-2xl font-semibold px-8 py-6 rounded-lg shadow-md"> <span id="menuItem2">Sobre el Proyecto</span> </button> <button id="menuBtn3" class="menu-item block w-full text-left text-2xl font-semibold px-8 py-6 rounded-lg shadow-md"> <span id="menuItem3">Recursos</span> </button> <button id="menuBtn4" class="menu-item block w-full text-left text-2xl font-semibold px-8 py-6 rounded-lg shadow-md"> <span id="menuItem4">Contacto</span> </button>
+     </nav><button id="backButton" class="mt-12 text-xl font-semibold px-8 py-3 rounded-full mx-auto block"> ← Volver </button>
+    </div>
+   </div><!-- Recycling Screen -->
+   <div id="recyclingScreen" class="menu-container fixed top-0 left-0 w-full h-full overflow-auto">
+    <div class="w-full max-w-4xl mx-auto px-8 py-12">
+     <h2 id="recyclingTitle" class="text-5xl font-bold text-center mb-4">♻️ Reciclaje Inteligente</h2>
+     <p id="recyclingSubtitle" class="text-xl text-center mb-12 opacity-80">Tecnología para un futuro sostenible</p>
+     <div class="space-y-8"><!-- Section 1 -->
+      <div class="info-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-start gap-6">
+        <div class="text-5xl">
+         🤖
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-3">¿Qué es?</h3>
+         <p class="text-lg leading-relaxed opacity-90">El reciclaje inteligente utiliza tecnología de IA y sensores avanzados para identificar, clasificar y procesar materiales reciclables de manera automática y eficiente.</p>
+        </div>
+       </div>
+      </div><!-- Section 2 -->
+      <div class="info-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-start gap-6">
+        <div class="text-5xl">
+         🌍
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-3">Beneficios</h3>
+         <ul class="text-lg leading-relaxed opacity-90 space-y-2">
+          <li>✓ Reduce la contaminación ambiental</li>
+          <li>✓ Mejora la eficiencia del reciclaje hasta un 95%</li>
+          <li>✓ Minimiza errores en la clasificación</li>
+          <li>✓ Optimiza recursos y reduce costos</li>
+         </ul>
+        </div>
+       </div>
+      </div><!-- Section 3 -->
+      <div class="info-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-start gap-6">
+        <div class="text-5xl">
+         ⚡
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-3">Tecnologías</h3>
+         <p class="text-lg leading-relaxed opacity-90">Visión artificial, machine learning, robótica, IoT y análisis de datos en tiempo real trabajando juntos para crear sistemas de reciclaje más inteligentes.</p>
+        </div>
+       </div>
+      </div>
+     </div><button id="backFromRecyclingButton" class="mt-12 text-xl font-semibold px-8 py-3 rounded-full mx-auto block"> ← Volver al Menú </button>
+    </div>
+   </div><!-- Plan Screen -->
+   <div id="planScreen" class="menu-container fixed top-0 left-0 w-full h-full overflow-auto">
+    <div class="w-full max-w-4xl mx-auto px-8 py-12">
+     <h2 id="planTitle" class="text-5xl font-bold text-center mb-4">📋 Plan de Reciclaje</h2>
+     <p id="planSubtitle" class="text-xl text-center mb-12 opacity-80">Pasos para Reciclar Correctamente</p>
+     <div class="space-y-6"><!-- Paso 1 -->
+      <div class="plan-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-start gap-6">
+        <div class="phase-badge w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold flex-shrink-0">
+         1
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-3">Separa tus residuos</h3>
+         <p class="text-lg leading-relaxed opacity-90">Usa diferentes contenedores para papel, plástico, vidrio y orgánicos. Mantén todo limpio y seco.</p>
+        </div>
+       </div>
+      </div><!-- Paso 2 -->
+      <div class="plan-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-start gap-6">
+        <div class="phase-badge w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold flex-shrink-0">
+         2
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-3">Limpia los envases</h3>
+         <p class="text-lg leading-relaxed opacity-90">Enjuaga botellas, latas y envases antes de reciclarlos. Los residuos sucios contaminan otros materiales.</p>
+        </div>
+       </div>
+      </div><!-- Paso 3 -->
+      <div class="plan-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-start gap-6">
+        <div class="phase-badge w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold flex-shrink-0">
+         3
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-3">Reduce el volumen</h3>
+         <p class="text-lg leading-relaxed opacity-90">Aplasta botellas y cajas. Esto ahorra espacio y facilita el transporte al centro de reciclaje.</p>
+        </div>
+       </div>
+      </div><!-- Paso 4 -->
+      <div class="plan-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-start gap-6">
+        <div class="phase-badge w-16 h-16 rounded-full flex items-center justify-center text-3xl font-bold flex-shrink-0">
+         4
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-3">Deposita correctamente</h3>
+         <p class="text-lg leading-relaxed opacity-90">Lleva cada material al contenedor correspondiente: azul (papel), amarillo (plástico/latas), verde (vidrio), marrón (orgánico).</p>
+        </div>
+       </div>
+      </div><!-- Tip Extra -->
+      <div class="plan-card rounded-2xl shadow-lg p-6" style="border-left: 4px solid;">
+       <div class="flex items-start gap-4">
+        <div class="text-4xl">
+         💡
+        </div>
+        <div>
+         <h3 class="text-xl font-bold mb-2">Consejo Extra</h3>
+         <p class="text-base leading-relaxed opacity-90"><strong>Recuerda las 3 R's:</strong> Reduce lo que consumes, Reutiliza lo que puedas, y Recicla lo que ya no sirve. ¡Cada pequeño esfuerzo cuenta!</p>
+        </div>
+       </div>
+      </div>
+     </div><button id="backFromPlanButton" class="mt-12 text-xl font-semibold px-8 py-3 rounded-full mx-auto block"> ← Volver al Menú </button>
+    </div>
+   </div><!-- Contact Screen -->
+   <div id="contactScreen" class="menu-container fixed top-0 left-0 w-full h-full overflow-auto">
+    <div class="w-full max-w-4xl mx-auto px-8 py-12">
+     <h2 id="contactTitle" class="text-5xl font-bold text-center mb-4">📞 Contacto</h2>
+     <p id="contactSubtitle" class="text-xl text-center mb-12 opacity-80">Contáctanos</p>
+     <div class="space-y-6"><!-- Email -->
+      <div class="contact-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-center gap-6">
+        <div class="contact-icon w-16 h-16 rounded-full flex items-center justify-center text-3xl flex-shrink-0">
+         📧
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-2">Correo Electrónico</h3><a href="mailto:codecrew96@gmail.com" class="text-xl hover:underline" id="contactEmail">codecrew96@gmail.com</a>
+        </div>
+       </div>
+      </div><!-- Phone -->
+      <div class="contact-card rounded-2xl shadow-lg p-8">
+       <div class="flex items-center gap-6">
+        <div class="contact-icon w-16 h-16 rounded-full flex items-center justify-center text-3xl flex-shrink-0">
+         📱
+        </div>
+        <div>
+         <h3 class="text-2xl font-bold mb-2">Teléfono</h3><a href="tel:+525529967858" class="text-xl hover:underline" id="contactPhone">+52 55 2996 7858</a>
+        </div>
+       </div>
+      </div>
+     </div><button id="backFromContactButton" class="mt-12 text-xl font-semibold px-8 py-3 rounded-full mx-auto block"> ← Volver al Menú </button>
+    </div>
+   </div><!-- Team Screen -->
+   <div id="teamScreen" class="menu-container fixed top-0 left-0 w-full h-full overflow-auto">
+    <div class="w-full max-w-6xl mx-auto px-8 py-12">
+     <h2 id="teamTitle" class="text-5xl font-bold text-center mb-4">Equipo de Trabajo</h2>
+     <p id="teamSubtitle" class="text-xl text-center mb-12 opacity-80">Roles Scrum</p>
+     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12"><!-- Team Member 1 -->
+      <div class="team-card rounded-2xl shadow-lg p-6 text-center">
+       <div class="member-icon w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">
+        👤
+       </div>
+       <h3 id="member1Name" class="text-2xl font-bold mb-2">Ana García</h3>
+       <div id="member1Role" class="role-badge inline-block px-4 py-2 rounded-full text-sm font-semibold mb-3">
+        Product Owner
+       </div>
+       <p id="member1Description" class="text-sm opacity-75">Responsable de maximizar el valor del producto y gestionar el Product Backlog</p>
+      </div><!-- Team Member 2 -->
+      <div class="team-card rounded-2xl shadow-lg p-6 text-center">
+       <div class="member-icon w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">
+        👤
+       </div>
+       <h3 id="member2Name" class="text-2xl font-bold mb-2">Carlos Ruiz</h3>
+       <div id="member2Role" class="role-badge inline-block px-4 py-2 rounded-full text-sm font-semibold mb-3">
+        Scrum Master
+       </div>
+       <p id="member2Description" class="text-sm opacity-75">Facilita el proceso Scrum y elimina impedimentos del equipo</p>
+      </div><!-- Team Member 3 -->
+      <div class="team-card rounded-2xl shadow-lg p-6 text-center">
+       <div class="member-icon w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">
+        👤
+       </div>
+       <h3 id="member3Name" class="text-2xl font-bold mb-2">Laura Martínez</h3>
+       <div id="member3Role" class="role-badge inline-block px-4 py-2 rounded-full text-sm font-semibold mb-3">
+        Developer
+       </div>
+       <p id="member3Description" class="text-sm opacity-75">Desarrolla y entrega incrementos de producto de alta calidad</p>
+      </div><!-- Team Member 4 -->
+      <div class="team-card rounded-2xl shadow-lg p-6 text-center">
+       <div class="member-icon w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">
+        👤
+       </div>
+       <h3 id="member4Name" class="text-2xl font-bold mb-2">Miguel Sánchez</h3>
+       <div id="member4Role" class="role-badge inline-block px-4 py-2 rounded-full text-sm font-semibold mb-3">
+        Developer
+       </div>
+       <p id="member4Description" class="text-sm opacity-75">Desarrolla y entrega incrementos de producto de alta calidad</p>
+      </div><!-- Team Member 5 -->
+      <div class="team-card rounded-2xl shadow-lg p-6 text-center">
+       <div class="member-icon w-24 h-24 rounded-full mx-auto mb-4 flex items-center justify-center text-4xl">
+        👤
+       </div>
+       <h3 id="member5Name" class="text-2xl font-bold mb-2">Sofia Torres</h3>
+       <div id="member5Role" class="role-badge inline-block px-4 py-2 rounded-full text-sm font-semibold mb-3">
+        Developer
+       </div>
+       <p id="member5Description" class="text-sm opacity-75">Desarrolla y entrega incrementos de producto de alta calidad</p>
+      </div>
+     </div><button id="backToMenuButton" class="text-xl font-semibold px-8 py-3 rounded-full mx-auto block"> ← Volver al Menú </button>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      background_color: '#87CEEB',
+      surface_color: '#ffffff',
+      text_color: '#2d5016',
+      primary_action_color: '#6BCB77',
+      secondary_action_color: '#4a8e5f',
+      welcome_title: 'Bienvenido al proyecto PEC',
+      button_text: 'Entrar',
+      menu_item_1: 'Inicio',
+      menu_item_2: 'Sobre el Proyecto',
+      menu_item_3: 'Recursos',
+      menu_item_4: 'Contacto',
+      member_1_name: 'Cristian Yael',
+      member_1_role: 'Product Owner',
+      member_1_description: 'Responsable de maximizar el valor del producto y gestionar el Product Backlog',
+      member_2_name: 'Eduardo Gabriel',
+      member_2_role: 'Scrum Master',
+      member_2_description: 'Facilita el proceso Scrum y elimina impedimentos del equipo',
+      member_3_name: 'Jesus Andres',
+      member_3_role: 'Developer',
+      member_3_description: 'Desarrolla y entrega incrementos de producto de alta calidad',
+      member_4_name: 'Johan Alexandre',
+      member_4_role: 'Developer',
+      member_4_description: 'Desarrolla y entrega incrementos de producto de alta calidad',
+      member_5_name: 'Luis Adrian',
+      member_5_role: 'Developer',
+      member_5_description: 'Desarrolla y entrega incrementos de producto de alta calidad',
+      font_family: 'system-ui',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      const customFont = config.font_family || defaultConfig.font_family;
+      const baseFontStack = '-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      const fontFamily = `${customFont}, ${baseFontStack}`;
+      const baseSize = config.font_size || defaultConfig.font_size;
+      
+      const backgroundColor = config.background_color || defaultConfig.background_color;
+      const surfaceColor = config.surface_color || defaultConfig.surface_color;
+      const textColor = config.text_color || defaultConfig.text_color;
+      const primaryColor = config.primary_action_color || defaultConfig.primary_action_color;
+      const secondaryColor = config.secondary_action_color || defaultConfig.secondary_action_color;
+      
+      // Apply colors
+      document.body.style.fontFamily = fontFamily;
+      
+      // Sky and sun
+      document.getElementById('sun').style.backgroundColor = primaryColor;
+      
+      // Clouds
+      const clouds = ['cloud1', 'cloud2', 'cloud3'];
+      clouds.forEach(cloudId => {
+        document.getElementById(cloudId).style.backgroundColor = surfaceColor;
+      });
+      
+      // Trees
+      const trunks = ['trunk1', 'trunk2', 'trunk3'];
+      const leaves = ['leaves1', 'leaves2', 'leaves3'];
+      trunks.forEach(trunkId => {
+        document.getElementById(trunkId).style.fill = secondaryColor;
+      });
+      leaves.forEach(leavesId => {
+        document.getElementById(leavesId).style.fill = primaryColor;
+      });
+      
+      // Welcome title
+      const welcomeTitle = document.getElementById('welcomeTitle');
+      welcomeTitle.textContent = config.welcome_title || defaultConfig.welcome_title;
+      welcomeTitle.style.color = textColor;
+      welcomeTitle.style.fontFamily = fontFamily;
+      welcomeTitle.style.fontSize = `${baseSize * 3.75}px`;
+      
+      // Enter button
+      const enterButton = document.getElementById('enterButton');
+      enterButton.textContent = config.button_text || defaultConfig.button_text;
+      enterButton.style.backgroundColor = primaryColor;
+      enterButton.style.color = surfaceColor;
+      enterButton.style.fontFamily = fontFamily;
+      enterButton.style.fontSize = `${baseSize * 1.25}px`;
+      
+      // Menu screen
+      const menuScreen = document.getElementById('menuScreen');
+      menuScreen.style.backgroundColor = backgroundColor;
+      
+      // Menu title
+      const menuTitle = document.getElementById('menuTitle');
+      menuTitle.style.color = textColor;
+      menuTitle.style.fontFamily = fontFamily;
+      menuTitle.style.fontSize = `${baseSize * 3.125}px`;
+      
+      // Menu items
+      const menuItems = [
+        { btnId: 'menuBtn1', id: 'menuItem1', configKey: 'menu_item_1' },
+        { btnId: 'menuBtn2', id: 'menuItem2', configKey: 'menu_item_2' },
+        { btnId: 'menuBtn3', id: 'menuItem3', configKey: 'menu_item_3' },
+        { btnId: 'menuBtn4', id: 'menuItem4', configKey: 'menu_item_4' }
+      ];
+      
+      menuItems.forEach(item => {
+        const element = document.getElementById(item.id);
+        const button = document.getElementById(item.btnId);
+        element.textContent = config[item.configKey] || defaultConfig[item.configKey];
+        button.style.backgroundColor = surfaceColor;
+        button.style.color = textColor;
+        button.style.fontFamily = fontFamily;
+        button.style.fontSize = `${baseSize * 1.5}px`;
+      });
+      
+      // Back button
+      const backButton = document.getElementById('backButton');
+      backButton.style.backgroundColor = secondaryColor;
+      backButton.style.color = surfaceColor;
+      backButton.style.fontFamily = fontFamily;
+      backButton.style.fontSize = `${baseSize * 1.25}px`;
+      
+      // Recycling screen
+      const recyclingScreen = document.getElementById('recyclingScreen');
+      recyclingScreen.style.backgroundColor = backgroundColor;
+      
+      const recyclingTitle = document.getElementById('recyclingTitle');
+      recyclingTitle.style.color = textColor;
+      recyclingTitle.style.fontFamily = fontFamily;
+      recyclingTitle.style.fontSize = `${baseSize * 3.125}px`;
+      
+      const recyclingSubtitle = document.getElementById('recyclingSubtitle');
+      recyclingSubtitle.style.color = textColor;
+      recyclingSubtitle.style.fontFamily = fontFamily;
+      recyclingSubtitle.style.fontSize = `${baseSize * 1.25}px`;
+      
+      const infoCards = document.querySelectorAll('.info-card');
+      infoCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+      
+      const backFromRecyclingButton = document.getElementById('backFromRecyclingButton');
+      backFromRecyclingButton.style.backgroundColor = secondaryColor;
+      backFromRecyclingButton.style.color = surfaceColor;
+      backFromRecyclingButton.style.fontFamily = fontFamily;
+      backFromRecyclingButton.style.fontSize = `${baseSize * 1.25}px`;
+      
+      // Plan screen
+      const planScreen = document.getElementById('planScreen');
+      planScreen.style.backgroundColor = backgroundColor;
+      
+      const planTitle = document.getElementById('planTitle');
+      planTitle.style.color = textColor;
+      planTitle.style.fontFamily = fontFamily;
+      planTitle.style.fontSize = `${baseSize * 3.125}px`;
+      
+      const planSubtitle = document.getElementById('planSubtitle');
+      planSubtitle.style.color = textColor;
+      planSubtitle.style.fontFamily = fontFamily;
+      planSubtitle.style.fontSize = `${baseSize * 1.25}px`;
+      
+      const planCards = document.querySelectorAll('.plan-card');
+      planCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+      
+      const phaseBadges = document.querySelectorAll('.phase-badge');
+      phaseBadges.forEach(badge => {
+        badge.style.backgroundColor = primaryColor;
+        badge.style.color = surfaceColor;
+      });
+      
+      const backFromPlanButton = document.getElementById('backFromPlanButton');
+      backFromPlanButton.style.backgroundColor = secondaryColor;
+      backFromPlanButton.style.color = surfaceColor;
+      backFromPlanButton.style.fontFamily = fontFamily;
+      backFromPlanButton.style.fontSize = `${baseSize * 1.25}px`;
+      
+      // Contact screen
+      const contactScreen = document.getElementById('contactScreen');
+      contactScreen.style.backgroundColor = backgroundColor;
+      
+      const contactTitle = document.getElementById('contactTitle');
+      contactTitle.style.color = textColor;
+      contactTitle.style.fontFamily = fontFamily;
+      contactTitle.style.fontSize = `${baseSize * 3.125}px`;
+      
+      const contactSubtitle = document.getElementById('contactSubtitle');
+      contactSubtitle.style.color = textColor;
+      contactSubtitle.style.fontFamily = fontFamily;
+      contactSubtitle.style.fontSize = `${baseSize * 1.25}px`;
+      
+      const contactCards = document.querySelectorAll('.contact-card');
+      contactCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+      
+      const contactIcons = document.querySelectorAll('.contact-icon');
+      contactIcons.forEach(icon => {
+        icon.style.backgroundColor = primaryColor;
+      });
+      
+      const contactEmail = document.getElementById('contactEmail');
+      contactEmail.style.color = primaryColor;
+      contactEmail.style.fontFamily = fontFamily;
+      
+      const contactPhone = document.getElementById('contactPhone');
+      contactPhone.style.color = primaryColor;
+      contactPhone.style.fontFamily = fontFamily;
+      
+      const backFromContactButton = document.getElementById('backFromContactButton');
+      backFromContactButton.style.backgroundColor = secondaryColor;
+      backFromContactButton.style.color = surfaceColor;
+      backFromContactButton.style.fontFamily = fontFamily;
+      backFromContactButton.style.fontSize = `${baseSize * 1.25}px`;
+      
+      // Team screen
+      const teamScreen = document.getElementById('teamScreen');
+      teamScreen.style.backgroundColor = backgroundColor;
+      
+      // Team title
+      const teamTitle = document.getElementById('teamTitle');
+      teamTitle.style.color = textColor;
+      teamTitle.style.fontFamily = fontFamily;
+      teamTitle.style.fontSize = `${baseSize * 3.125}px`;
+      
+      const teamSubtitle = document.getElementById('teamSubtitle');
+      teamSubtitle.style.color = textColor;
+      teamSubtitle.style.fontFamily = fontFamily;
+      teamSubtitle.style.fontSize = `${baseSize * 1.25}px`;
+      
+      // Team members
+      const members = [
+        { name: 'member1Name', role: 'member1Role', desc: 'member1Description', nameKey: 'member_1_name', roleKey: 'member_1_role', descKey: 'member_1_description' },
+        { name: 'member2Name', role: 'member2Role', desc: 'member2Description', nameKey: 'member_2_name', roleKey: 'member_2_role', descKey: 'member_2_description' },
+        { name: 'member3Name', role: 'member3Role', desc: 'member3Description', nameKey: 'member_3_name', roleKey: 'member_3_role', descKey: 'member_3_description' },
+        { name: 'member4Name', role: 'member4Role', desc: 'member4Description', nameKey: 'member_4_name', roleKey: 'member_4_role', descKey: 'member_4_description' },
+        { name: 'member5Name', role: 'member5Role', desc: 'member5Description', nameKey: 'member_5_name', roleKey: 'member_5_role', descKey: 'member_5_description' }
+      ];
+      
+      // Apply styles to all team cards
+      const teamCards = document.querySelectorAll('.team-card');
+      teamCards.forEach(card => {
+        card.style.backgroundColor = surfaceColor;
+        card.style.color = textColor;
+      });
+      
+      const memberIcons = document.querySelectorAll('.member-icon');
+      memberIcons.forEach(icon => {
+        icon.style.backgroundColor = primaryColor;
+      });
+      
+      const roleBadges = document.querySelectorAll('.role-badge');
+      roleBadges.forEach(badge => {
+        badge.style.backgroundColor = secondaryColor;
+        badge.style.color = surfaceColor;
+      });
+      
+      members.forEach(member => {
+        const nameEl = document.getElementById(member.name);
+        const roleEl = document.getElementById(member.role);
+        const descEl = document.getElementById(member.desc);
+        
+        nameEl.textContent = config[member.nameKey] || defaultConfig[member.nameKey];
+        nameEl.style.fontFamily = fontFamily;
+        nameEl.style.fontSize = `${baseSize * 1.5}px`;
+        
+        roleEl.textContent = config[member.roleKey] || defaultConfig[member.roleKey];
+        roleEl.style.fontFamily = fontFamily;
+        roleEl.style.fontSize = `${baseSize * 0.875}px`;
+        
+        descEl.textContent = config[member.descKey] || defaultConfig[member.descKey];
+        descEl.style.fontFamily = fontFamily;
+        descEl.style.fontSize = `${baseSize * 0.875}px`;
+      });
+      
+      // Back to menu button
+      const backToMenuButton = document.getElementById('backToMenuButton');
+      backToMenuButton.style.backgroundColor = secondaryColor;
+      backToMenuButton.style.color = surfaceColor;
+      backToMenuButton.style.fontFamily = fontFamily;
+      backToMenuButton.style.fontSize = `${baseSize * 1.25}px`;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => {
+              config.background_color = value;
+              window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => config.surface_color || defaultConfig.surface_color,
+            set: (value) => {
+              config.surface_color = value;
+              window.elementSdk.setConfig({ surface_color: value });
+            }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => {
+              config.text_color = value;
+              window.elementSdk.setConfig({ text_color: value });
+            }
+          },
+          {
+            get: () => config.primary_action_color || defaultConfig.primary_action_color,
+            set: (value) => {
+              config.primary_action_color = value;
+              window.elementSdk.setConfig({ primary_action_color: value });
+            }
+          },
+          {
+            get: () => config.secondary_action_color || defaultConfig.secondary_action_color,
+            set: (value) => {
+              config.secondary_action_color = value;
+              window.elementSdk.setConfig({ secondary_action_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => {
+            config.font_family = value;
+            window.elementSdk.setConfig({ font_family: value });
+          }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => {
+            config.font_size = value;
+            window.elementSdk.setConfig({ font_size: value });
+          }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['welcome_title', config.welcome_title || defaultConfig.welcome_title],
+        ['button_text', config.button_text || defaultConfig.button_text],
+        ['menu_item_1', config.menu_item_1 || defaultConfig.menu_item_1],
+        ['menu_item_2', config.menu_item_2 || defaultConfig.menu_item_2],
+        ['menu_item_3', config.menu_item_3 || defaultConfig.menu_item_3],
+        ['menu_item_4', config.menu_item_4 || defaultConfig.menu_item_4],
+        ['member_1_name', config.member_1_name || defaultConfig.member_1_name],
+        ['member_1_role', config.member_1_role || defaultConfig.member_1_role],
+        ['member_1_description', config.member_1_description || defaultConfig.member_1_description],
+        ['member_2_name', config.member_2_name || defaultConfig.member_2_name],
+        ['member_2_role', config.member_2_role || defaultConfig.member_2_role],
+        ['member_2_description', config.member_2_description || defaultConfig.member_2_description],
+        ['member_3_name', config.member_3_name || defaultConfig.member_3_name],
+        ['member_3_role', config.member_3_role || defaultConfig.member_3_role],
+        ['member_3_description', config.member_3_description || defaultConfig.member_3_description],
+        ['member_4_name', config.member_4_name || defaultConfig.member_4_name],
+        ['member_4_role', config.member_4_role || defaultConfig.member_4_role],
+        ['member_4_description', config.member_4_description || defaultConfig.member_4_description],
+        ['member_5_name', config.member_5_name || defaultConfig.member_5_name],
+        ['member_5_role', config.member_5_role || defaultConfig.member_5_role],
+        ['member_5_description', config.member_5_description || defaultConfig.member_5_description]
+      ]);
+    }
+
+    // Initialize SDK
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+
+    // Interactive functionality
+    document.getElementById('enterButton').addEventListener('click', () => {
+      document.getElementById('welcomeContent').classList.add('hidden');
+      document.getElementById('menuScreen').classList.add('active');
+    });
+
+    document.getElementById('backButton').addEventListener('click', () => {
+      document.getElementById('menuScreen').classList.remove('active');
+      document.getElementById('welcomeContent').classList.remove('hidden');
+    });
+    
+    // Menu navigation
+    document.getElementById('menuBtn1').addEventListener('click', () => {
+      document.getElementById('menuScreen').classList.remove('active');
+      document.getElementById('teamScreen').classList.add('active');
+    });
+    
+    document.getElementById('menuBtn2').addEventListener('click', () => {
+      document.getElementById('menuScreen').classList.remove('active');
+      document.getElementById('recyclingScreen').classList.add('active');
+    });
+    
+    document.getElementById('menuBtn3').addEventListener('click', () => {
+      document.getElementById('menuScreen').classList.remove('active');
+      document.getElementById('planScreen').classList.add('active');
+    });
+    
+    document.getElementById('menuBtn4').addEventListener('click', () => {
+      document.getElementById('menuScreen').classList.remove('active');
+      document.getElementById('contactScreen').classList.add('active');
+    });
+    
+    document.getElementById('backToMenuButton').addEventListener('click', () => {
+      document.getElementById('teamScreen').classList.remove('active');
+      document.getElementById('menuScreen').classList.add('active');
+    });
+    
+    document.getElementById('backFromRecyclingButton').addEventListener('click', () => {
+      document.getElementById('recyclingScreen').classList.remove('active');
+      document.getElementById('menuScreen').classList.add('active');
+    });
+    
+    document.getElementById('backFromPlanButton').addEventListener('click', () => {
+      document.getElementById('planScreen').classList.remove('active');
+      document.getElementById('menuScreen').classList.add('active');
+    });
+    
+    document.getElementById('backFromContactButton').addEventListener('click', () => {
+      document.getElementById('contactScreen').classList.remove('active');
+      document.getElementById('menuScreen').classList.add('active');
+    });
+
+    // Initialize with default config
+    onConfigChange(defaultConfig);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ae050f3716b2b3d',t:'MTc2NTc0MjcyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
